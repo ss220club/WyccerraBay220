@@ -1,6 +1,8 @@
 //Blocks an attempt to connect before even creating our client datum thing.
 /world/IsBanned(key,address,computer_id)
-	if(ckey(key) in admin_datums)
+	var/ckeytext = ckey(key)
+
+	if(ckeytext in admin_datums)
 		return ..()
 
 	//Guest Checking
@@ -8,6 +10,13 @@
 		log_access("Failed Login: [key] - Guests not allowed")
 		message_admins(SPAN_NOTICE("Failed Login: [key] - Guests not allowed"))
 		return list("reason"="guest", "desc"="\nReason: Guests not allowed. Please sign in with a byond account.")
+
+	//Whitelist
+	// BANDASTATION EDIT - SSCentral - Admins need wls too
+	if(config.usewhitelist && SScentral.can_run() && !SScentral.is_player_whitelisted(ckeytext))
+		log_access("Failed Login: [ckeytext] - Not on whitelist")
+		return list("reason"="whitelist", "desc" = "\nПричина: Вас ([key]) нет в вайтлисте этого сервера. Приобрести доступ возможно у одного из стримеров Банды за баллы канала или получить как часть бонусов за подписку на boosty, начиная со 2 тира.")
+
 
 	if(config.ban_legacy_system)
 
@@ -21,9 +30,6 @@
 		return ..()	//default pager ban stuff
 
 	else
-
-		var/ckeytext = ckey(key)
-
 		if(!establish_db_connection())
 			error("Ban database connection failure. Key [ckeytext] not checked")
 			log_misc("Ban database connection failure. Key [ckeytext] not checked")

@@ -207,8 +207,6 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	prefs.last_id = computer_id			//these are gonna be used for banning
 	fps = prefs.clientfps
 
-	load_player_discord(src)
-
 	. = ..()	//calls mob.Login()
 
 	connection_time = world.time

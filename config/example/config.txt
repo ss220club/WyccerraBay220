@@ -506,7 +506,7 @@ ASSET_CDN_URL http://localhost:58715/
 #                            Central                              #
 ###################################################################
 
-CENTRAL_API_URL https://my_api_url.com/v1
-CENTRAL_API_TOKEN 12345678
+SS_CENTRAL_URL https://my_api_url.com/v1
+SS_CENTRAL_TOKEN 12345678
 SERVER_TYPE default
 #FORCE_DISCORD_VERIFICATION

@@ -479,6 +479,7 @@
 	var/static/server_type = ""
 
 	var/static/force_discord_verification = ""
+	var/static/central_use_whitelist = ""
 
 /datum/configuration/New()
 	load_config()
@@ -547,6 +548,8 @@
 				config.server_type = value
 			if("force_discord_verification")
 				config.force_discord_verification = TRUE
+			if("central_use_whitelist")
+				config.central_use_whitelist = TRUE
 			// SS220 Central config end
 			// [SS220-ADDEND]
 			if ("resource_urls")

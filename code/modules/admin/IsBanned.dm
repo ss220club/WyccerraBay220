@@ -13,7 +13,7 @@
 
 	//Whitelist
 	// BANDASTATION EDIT - SSCentral - Admins need wls too
-	if(config.usewhitelist && SScentral.can_run() && !SScentral.is_player_whitelisted(ckeytext))
+	if(config.central_use_whitelist && SScentral.can_run() && !SScentral.is_player_whitelisted(ckeytext))
 		log_access("Failed Login: [ckeytext] - Not on whitelist")
 		return list("reason"="whitelist", "desc" = "\nПричина: Вас ([key]) нет в вайтлисте этого сервера. Приобрести доступ возможно у одного из стримеров Банды за баллы канала или получить как часть бонусов за подписку на boosty, начиная со 2 тира.")
 

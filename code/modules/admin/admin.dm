@@ -51,8 +51,8 @@ var/global/floorIsLava = 0
 		body += " played by <b>[M.client]</b> "
 		body += "\[<A href='?src=\ref[src];editrights=show'>[M.client.holder ? M.client.holder.rank : "Player"]</A>\]"
 		// [SIERRA-ADD] - EX666_ECOSYSTEM
-		if (M.client.discord_id && length(M.client.discord_id) < 32)
-			body += "\[<@![M.client.discord_id]>  <b>[M.client.discord_name]</b>\]"
+		if (M.client.prefs.discord_id && length(M.client.prefs.discord_id) < 32)
+			body += "\[<@![M.client.prefs.discord_id]>\]"
 		// [/SIERRA-ADD]
 	else if(last_ckey)
 		body += " (last occupied by ckey <b>[last_ckey]</b>)"

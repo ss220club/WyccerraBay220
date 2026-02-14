@@ -26,6 +26,8 @@
 #include "~_ss220/text2speech/tts.dme"
 #include "~_ss220/bloom_light/_bloom_light.dme"
 #include "~_ss220/tgs/includes.dm"
+#include "~_ss220/metaserver/_metaserver.dme"
+#include "~_ss220/discord_link/_discord_link.dme"
 
 // SS220 PACKS END
 

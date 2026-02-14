@@ -472,6 +472,15 @@
 
 	var/static/topic_ip_ratelimit_bypass = list()
 
+	var/static/central_api_url = ""
+
+	var/static/central_api_token = ""
+
+	var/static/server_type = ""
+
+	var/static/force_discord_verification = ""
+	var/static/central_use_whitelist = ""
+
 /datum/configuration/New()
 	load_config()
 	load_options()
@@ -530,6 +539,18 @@
 				config.asset_cdn_webroot = value
 			if ("asset_cdn_url")
 				config.asset_cdn_url = value
+			// SS220 Central config
+			if ("ss_central_url")
+				config.central_api_url = value
+			if ("ss_central_token")
+				config.central_api_token = value
+			if ("server_type")
+				config.server_type = value
+			if("force_discord_verification")
+				config.force_discord_verification = TRUE
+			if("central_use_whitelist")
+				config.central_use_whitelist = TRUE
+			// SS220 Central config end
 			// [SS220-ADDEND]
 			if ("resource_urls")
 				resource_urls = splittext(value, " ")

@@ -501,3 +501,13 @@ ASSET_CDN_URL http://localhost:58715/
 
 ## Minimum age of byond account that allowed to play without discord verification
 #MINIMUM_BYONDACC_AGE 10
+
+###################################################################
+#                            Central                              #
+###################################################################
+
+SS_CENTRAL_URL https://my_api_url.com/v1
+SS_CENTRAL_TOKEN 12345678
+SERVER_TYPE default
+#FORCE_DISCORD_VERIFICATION
+CENTRAL_USE_WHITELIST
